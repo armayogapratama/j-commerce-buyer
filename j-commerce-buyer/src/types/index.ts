@@ -1,0 +1,35 @@
+export interface PayloadToken {
+  id: string;
+  name: string;
+  email: string;
+  role: string;
+  iat: number;
+}
+
+export type ApiResponse<T> = {
+  json: any;
+  message: string;
+  status: string;
+  data: T;
+};
+
+export interface PagingInterface {
+  totalRow: number;
+  totalPage: number;
+  page: number;
+  perPage: number;
+  hasNext: boolean;
+  hasPrev: boolean;
+  pages: number[];
+}
+
+export type ApiPaginationResponse<T> = {
+  message: string;
+  status: string;
+  data: T;
+  paging: PagingInterface;
+};
+
+export type DataArray<T> = T[];
+
+export type DataObject<T> = T;
